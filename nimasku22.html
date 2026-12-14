@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAPPY BIRTHDAY CAYANGGKKUUU</title>
+<meta name="theme-color" content="#F6C9DA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ 1. CSS VARIABLES & THEME ============ */
+:root{
+  --pink:#F6C9DA; --blue:#BBD9F4; --cream:#FFF1D9; --lavender:#D9C8EE;
+  --ink:#5A3B52; --ink-soft:#8A6A82; --rose:#E88AAE;
+  --glass:rgba(255,255,255,.55); --glass-edge:rgba(255,255,255,.85);
+  --shadow:0 10px 30px rgba(150,100,140,.18);
+  --radius:28px;
+  --font-display:'Fredoka','Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --nav-h:68px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+
+/* ============ 2. GLOBAL LAYOUT ============ */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--font-body);color:var(--ink);overflow-x:hidden;
+  background:linear-gradient(160deg,var(--pink) 0%,var(--cream) 38%,var(--blue) 72%,var(--lavender) 100%) fixed;
+}
+#app{position:relative;min-height:100%;max-width:100vw;overflow-x:hidden}
+.page{
+  display:none;min-height:100vh;min-height:100dvh;
+  padding:calc(24px + var(--safe-t)) 20px calc(var(--nav-h) + 48px + var(--safe-b));
+  max-width:560px;margin:0 auto;position:relative;z-index:2;
+}
+.page.active{display:flex;flex-direction:column;align-items:center;animation:pageIn .35s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.glass{
+  background:var(--glass);border:1.5px solid var(--glass-edge);border-radius:var(--radius);
+  box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* ambient layers */
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.heart{position:absolute;bottom:-40px;color:var(--rose);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(-8deg);opacity:0}12%{opacity:.55}85%{opacity:.4}100%{transform:translate3d(24px,-110vh,0) rotate(10deg);opacity:0}}
+.twinkle{position:absolute;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.9);animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+
+/* ============ 3. NAVIGATION CONTROLLER (style) ============ */
+.nav{
+  position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:20;
+  max-width:420px;margin:0 auto;height:var(--nav-h);padding:6px;
+  display:flex;gap:4px;border-radius:999px;
+}
+.nav button{
+  flex:1;min-height:56px;border:0;background:transparent;border-radius:999px;cursor:pointer;
+  font:600 .78rem var(--font-display);color:var(--ink-soft);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:background .25s,color .25s,transform .12s;
+}
+.nav button .ico{font-size:1.35rem;line-height:1}
+.nav button:active{transform:scale(.94)}
+.nav button[aria-current="page"]{background:linear-gradient(135deg,var(--pink),var(--lavender));color:var(--ink);box-shadow:0 4px 12px rgba(232,138,174,.35)}
+
+/* ============ 4. BIRTHDAY HOME ============ */
+.hero{width:100%;text-align:center;position:relative;padding:26px 14px 22px;margin-top:6px}
+.hero .to{font:600 .95rem var(--font-body);color:var(--ink-soft);margin-top:10px}
+.title{font-family:var(--font-display);font-weight:700;line-height:1.02;letter-spacing:.01em;color:var(--ink)}
+.title .l1{display:block;font-size:clamp(1.5rem,7.4vw,2.3rem);color:var(--rose)}
+.title .l2{display:block;font-size:clamp(1.9rem,9.6vw,3.2rem);margin-top:4px;overflow-wrap:anywhere}
+.title span.w{display:inline-block;opacity:0;animation:pop .7s cubic-bezier(.3,1.4,.5,1) forwards}
+.title .l2 .w{animation-delay:.45s}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+.bunting{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.bunting i{width:22px;height:26px;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%)}
+.stage{width:100%;display:flex;justify-content:center;align-items:flex-end;position:relative;margin:6px 0 4px;min-height:190px}
+.stage .bear{width:min(38vw,150px);animation:bob 4.2s ease-in-out infinite}
+.stage .bear.b2{animation-delay:-2.1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+.stage .mid{align-self:center;font-size:2.2rem;color:var(--rose);animation:beat 1.8s ease-in-out infinite;margin:0 2px}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.balloon{position:absolute;width:34px;height:42px;border-radius:50% 50% 48% 48%;background:var(--c);opacity:.9;animation:bob 5s ease-in-out infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:46px;background:rgba(90,59,82,.35)}
+.balloon.a{left:4%;top:-6px}.balloon.b{right:5%;top:8px;animation-delay:-1.8s}.balloon.c{left:17%;top:30px;transform:scale(.8);animation-delay:-3s}
+.flowers{font-size:1.4rem;letter-spacing:.35em;color:var(--rose);margin-top:2px}
+.cta{
+  margin-top:18px;border:0;cursor:pointer;border-radius:999px;padding:16px 34px;min-height:56px;
+  font:700 1.1rem var(--font-display);color:#fff;letter-spacing:.02em;
+  background:linear-gradient(135deg,#EE8FB3,#C9A6EA);box-shadow:0 8px 20px rgba(201,130,190,.45);
+  transition:transform .12s,box-shadow .12s;
+}
+.cta:active{transform:scale(.95);box-shadow:0 3px 10px rgba(201,130,190,.4)}
+.cta:hover{box-shadow:0 10px 24px rgba(201,130,190,.55)}
+
+/* ============ 5. LOVE LETTER ANIMATION ============ */
+#page-surat.active{justify-content:center}
+.letter-stage{width:100%;display:flex;flex-direction:column;align-items:center;gap:34px;padding-top:120px}
+.env-wrap{width:min(84vw,340px);filter:drop-shadow(0 14px 16px rgba(150,100,140,.28))}
+.envelope{position:relative;aspect-ratio:3/2;cursor:pointer;perspective:900px;border-radius:12px;outline-offset:10px;transition:transform .12s}
+.envelope:active{transform:scale(.97)}
+.envelope>*{position:absolute;display:block}
+.env-back{inset:0;border-radius:12px;background:#EFA9C4;z-index:0}
+.env-paper{left:7%;right:7%;top:6%;height:88%;border-radius:8px;z-index:1;color:var(--rose);text-align:center;font-size:1.3rem;padding-top:12px;
+  background:#FFFBF2 repeating-linear-gradient(to bottom,transparent 0 30px,rgba(187,217,244,.8) 30px 31px);transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.env-paper::before{content:"♡ ✿ ♡"}
+.env-front{inset:0;z-index:3;border-radius:12px;background:linear-gradient(160deg,#F9C5D9,#F6B5CE);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-front::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.32);clip-path:polygon(0 100%,50% 62%,100% 100%)}
+.env-flap{left:0;right:0;top:0;height:56%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.3,1)}
+.env-flap::before,.env-flap::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-flap::before{background:linear-gradient(180deg,#F4A3C2,#F7B7CF)}
+.env-flap::after{background:#FBDCE8;transform:rotateX(180deg)}
+.seal{left:50%;top:56%;width:15%;aspect-ratio:1;z-index:5;transform:translate(-50%,-50%);border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#FF9DB9,#D9456F);display:grid;place-items:center;font-size:clamp(1rem,5vw,1.5rem);
+  box-shadow:0 3px 6px rgba(120,30,60,.35);transition:transform .6s ease,opacity .5s ease}
+.open .seal{transform:translate(-50%,70%) rotate(35deg) scale(.55);opacity:0}
+.open .env-flap{transform:rotateX(180deg);z-index:0;transition:transform .8s cubic-bezier(.45,.05,.3,1),z-index 0s .38s}
+.peek .env-paper{transform:translateY(-30%)}
+.rise .env-paper{transform:translateY(-62%)}
+.hint{padding:12px 24px;border-radius:999px;font:600 1.1rem var(--font-display);text-align:center;animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+/* popup surat (z-index di bawah navigasi supaya menu tetap bisa dipakai) */
+.modal{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;
+  padding:16px 16px calc(var(--nav-h) + 36px + var(--safe-b));background:rgba(90,59,82,.38);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.modal.show{opacity:1;visibility:visible;transition:opacity .35s}
+.sheet{width:min(100%,460px);max-height:100%;display:flex;flex-direction:column;background:#FFFBF2;border:1.5px solid #fff;border-radius:22px;
+  box-shadow:0 20px 50px rgba(90,59,82,.35);transform:translateY(40px) scale(.92) rotate(-1.5deg);transition:transform .55s cubic-bezier(.3,1.2,.4,1)}
+.modal.show .sheet{transform:none}
+.sheet-top{text-align:center;color:var(--rose);padding-top:14px;font-size:1.2rem;letter-spacing:.2em}
+.letter-body{overflow-y:auto;overscroll-behavior:contain;padding:12px 22px 10px;font:600 1.05rem/1.85 var(--font-body);color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.sheet-foot{padding:10px 20px 20px;text-align:center}
+.done{margin-top:0;width:100%;max-width:300px}
+
+/* ============ 6. SURPRISE COLLECTION (Tahap 3) ============ */
+#page-kejutan{max-width:980px}
+.surprise-head{width:100%;text-align:center;margin:8px 0 22px}
+.surprise-head h2{font:700 clamp(1.7rem,7vw,2.4rem) var(--font-display);color:var(--ink)}
+.surprise-head p{margin-top:6px;color:var(--ink-soft);font-weight:600;line-height:1.5}
+.surprise-head .deco{display:block;color:var(--rose);letter-spacing:.35em;margin-top:6px}
+.cards{width:100%;display:grid;grid-template-columns:1fr;gap:18px}
+.card{padding:26px 22px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;animation:pageIn .5s ease both}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+.card .big{font-size:2.6rem;line-height:1;margin-bottom:8px}
+.card h3{font:600 1.3rem var(--font-display);margin-bottom:6px}
+.card p{color:var(--ink-soft);line-height:1.6;font-weight:600;font-size:.97rem}
+.card .cta{margin-top:auto;width:100%;max-width:260px}
+.card .body{flex:1;display:flex;flex-direction:column;align-items:center;margin-bottom:18px}
+.card .note{margin-top:10px;min-height:1.4em;font:600 .88rem var(--font-body);color:var(--ink-soft)}
+.mini-bears{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:10px}
+.mini-bears .mb{width:54px}
+.cta:disabled,.cta[aria-disabled="true"]{cursor:not-allowed;background:linear-gradient(135deg,#E6D4DE,#D8D0E6);color:#fff;box-shadow:none;opacity:.85}
+.cta:disabled:active{transform:none}
+@media (min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+
+/* modal sertifikat: di atas navigasi (nav z-index 20) */
+.modal-big{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:rgba(90,59,82,.55);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.modal-big.show{opacity:1;visibility:visible;transition:opacity .35s}
+.cert-toolbar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;
+  padding:calc(10px + var(--safe-t)) 12px 8px}
+.cert-toolbar .cta{margin-top:0;padding:10px 22px;min-height:48px;font-size:1rem}
+.cert-toolbar .cta.alt{background:#FFFBF2;color:var(--ink);box-shadow:0 4px 12px rgba(90,59,82,.25)}
+.cert-viewport{flex:1;min-height:0;overflow:auto;display:flex;padding:8px;overscroll-behavior:contain}
+.cert-scaler{margin:auto;flex:none;position:relative}
+.cert-hint{text-align:center;color:#fff;font:600 .8rem/1.4 var(--font-body);padding:6px 16px calc(10px + var(--safe-b))}
+
+/* sertifikat: ukuran tetap A4 landscape (96dpi), diskalakan oleh JS di layar */
+.cert{position:absolute;left:0;top:0;width:1122px;height:793px;transform-origin:0 0;overflow:hidden;
+  background:radial-gradient(circle at 12% 10%,#FBD9E6 0,transparent 38%),radial-gradient(circle at 90% 12%,#CFE3F7 0,transparent 36%),
+  radial-gradient(circle at 88% 92%,#E4D6F3 0,transparent 38%),radial-gradient(circle at 10% 90%,#FFE9C2 0,transparent 34%),#FFF8EC;
+  color:var(--ink);font-family:var(--font-body);box-shadow:0 20px 50px rgba(40,20,40,.4)}
+.cert .frame{position:absolute;inset:22px;border:6px solid #F0A9C5;border-radius:26px}
+.cert .frame::after{content:"";position:absolute;inset:10px;border:2px dashed #B7A3DD;border-radius:18px}
+.cert .corner{position:absolute;font-size:34px;color:var(--rose);line-height:1}
+.cert .c1{left:44px;top:40px}.cert .c2{right:44px;top:40px}.cert .c3{left:44px;bottom:40px}.cert .c4{right:44px;bottom:40px}
+.cert .dh{position:absolute;color:var(--rose);opacity:.5}
+.cert .body{position:absolute;left:230px;right:230px;top:58px;bottom:58px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cert .heading{font:700 38px/1.1 var(--font-display);letter-spacing:.05em;color:var(--rose);margin-top:14px;white-space:nowrap}
+.cert .lead{font:600 20px/1.3 var(--font-body);color:var(--ink-soft);margin-top:12px}
+.cert .name{font:700 76px/1.05 var(--font-display);color:var(--ink);margin-top:14px;white-space:nowrap;letter-spacing:.02em}
+.cert .rule{width:70%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#F0A9C5,#B7A3DD,transparent);margin-top:10px}
+.cert .award-label{font:600 18px var(--font-body);color:var(--ink-soft);margin-top:14px}
+.cert .award{font:700 38px/1.1 var(--font-display);color:#fff;margin-top:8px;padding:12px 38px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(135deg,#EE8FB3,#C9A6EA);box-shadow:0 6px 14px rgba(201,130,190,.45)}
+.cert .note{font:600 19px/1.5 var(--font-body);color:var(--ink);margin-top:16px;max-width:600px}
+.cert .foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end}
+.cert .score{text-align:center}
+.cert .score small{display:block;font:600 15px var(--font-display);letter-spacing:.2em;color:var(--ink-soft)}
+.cert .score b{display:inline-block;margin-top:4px;font:700 38px/1 var(--font-display);color:var(--ink);padding:10px 24px;border-radius:20px;
+  background:#BBD9F4;border:3px solid #fff;box-shadow:0 4px 10px rgba(90,59,82,.18)}
+.cert .sign{text-align:center;min-width:210px}
+.cert .sign .sig{font:700 44px/1.1 'Caveat','Segoe Script','Brush Script MT',cursive,var(--font-display);color:var(--ink);padding:0 10px}
+.cert .sign .line{height:2px;background:var(--ink);opacity:.6;margin-top:2px}
+.cert .sign small{display:block;font:600 14px var(--font-body);color:var(--ink-soft);margin-top:4px}
+.cert .bear{position:absolute;bottom:62px;width:190px}
+.cert .bear.l{left:52px}.cert .bear.r{right:52px}
+
+/* ============ 7. CETAK / SIMPAN PDF: hanya sertifikat ============ */
+@page{size:A4 landscape;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{height:auto!important;width:auto!important;overflow:visible!important;background:#fff!important}
+  body>*:not(#certModal){display:none!important}
+  #certModal{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;padding:0!important;
+    background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:none!important}
+  .cert-toolbar,.cert-hint{display:none!important}
+  .cert-viewport{display:block!important;overflow:visible!important;padding:0!important}
+  .cert-scaler{width:1122px!important;height:793px!important;margin:0!important;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+  .cert{transform:none!important;box-shadow:none!important}
+}
+
+/* ============ 10. RESPONSIVE STYLES ============ */
+@media (min-width:700px){
+  .page{padding-top:48px}
+  .hero{padding:40px 28px 30px}
+  .stage .bear{width:170px}
+}
+@media (max-height:640px){.stage{min-height:150px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .heart{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<div id="app">
+  <!-- PAGE 01: BIRTHDAY HOME -->
+  <main class="page" id="page-home" data-page="home" aria-label="Beranda ulang tahun">
+    <section class="hero glass">
+      <div class="bunting" aria-hidden="true">
+        <i style="--c:#F6C9DA"></i><i style="--c:#BBD9F4"></i><i style="--c:#FFE3B0"></i><i style="--c:#D9C8EE"></i><i style="--c:#F6C9DA"></i><i style="--c:#BBD9F4"></i><i style="--c:#D9C8EE"></i>
+      </div>
+      <h1 class="title" aria-label="HAPPY BIRTHDAY CAYANGGKKUUU">
+        <span class="l1" aria-hidden="true"><span class="w">HAPPY BIRTHDAY</span></span>
+        <span class="l2" aria-hidden="true"><span class="w">CAYANGGKKUUU</span></span>
+      </h1>
+      <p class="to">untuk Desi Aryati ♡</p>
+      <div class="stage" id="stage">
+        <span class="balloon a" style="--c:#F6C9DA" aria-hidden="true"></span>
+        <span class="balloon b" style="--c:#BBD9F4" aria-hidden="true"></span>
+        <span class="balloon c" style="--c:#D9C8EE" aria-hidden="true"></span>
+        <div class="bear" id="slot-bubu"></div>
+        <span class="mid" aria-hidden="true">♡</span>
+        <div class="bear b2" id="slot-dudu"></div>
+      </div>
+      <div class="flowers" aria-hidden="true">✿ ❀ ✿ ❀ ✿</div>
+      <button class="cta" type="button" data-goto="surat">Buka Suratnya 💌</button>
+    </section>
+  </main>
+
+  <!-- PAGE 02: LOVE LETTER -->
+  <main class="page" id="page-surat" data-page="surat" aria-label="Surat cinta">
+    <h2 class="sr-only">Love Letter</h2>
+    <section class="letter-stage">
+      <div class="env-wrap">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Surat cinta. Ketuk untuk membaca">
+          <span class="env-back"></span><span class="env-paper" aria-hidden="true"></span><span class="env-front"></span><span class="env-flap"></span><span class="seal" aria-hidden="true">♥</span>
+        </div>
+      </div>
+      <p class="hint glass">Ketuk suratnya, sayang ♡</p>
+    </section>
+  </main>
+
+  <!-- PAGE 03: SURPRISE COLLECTION -->
+  <main class="page" id="page-kejutan" data-page="kejutan" aria-label="Koleksi kejutan">
+    <header class="surprise-head">
+      <h2>Surprise Collection</h2>
+      <p>Tiga kejutan kecil untukmu, sayang ♡</p>
+      <span class="deco" aria-hidden="true">✿ ♡ ✿</span>
+    </header>
+    <div class="cards">
+      <article class="card glass" id="card-cert">
+        <div class="body">
+          <div class="big" aria-hidden="true">🏅</div>
+          <h3>Sertifikat Romantis</h3>
+          <p>Penghargaan spesial untuk Desi Aryati. Bisa dicetak atau disimpan sebagai PDF.</p>
+        </div>
+        <button type="button" class="cta" id="openCert" aria-haspopup="dialog">Lihat Sertifikat</button>
+      </article>
+      <article class="card glass" id="card-secret">
+        <div class="body">
+          <div class="big" aria-hidden="true">🔐</div>
+          <h3>Link Rahasia</h3>
+          <p>Ada tautan rahasia yang menunggu untuk dibuka.</p>
+          <p class="note" id="secretNote" aria-live="polite"></p>
+        </div>
+        <button type="button" class="cta" id="openSecret">Buka Rahasia</button>
+      </article>
+      <article class="card glass" id="card-game">
+        <div class="body">
+          <div class="big" aria-hidden="true">🎮</div>
+          <h3>Mini Game</h3>
+          <p>Permainan kecil bersama Bubu &amp; Dudu.</p>
+          <div class="mini-bears" aria-hidden="true"><div class="mb" id="mini-bubu"></div><div class="mb" id="mini-dudu"></div></div>
+        </div>
+        <button type="button" class="cta" id="openGame">Buka Game Whack a Bear</button>
+      </article>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle" inert>
+  <div class="sheet">
+    <div class="sheet-top" aria-hidden="true">♡ ✿ ♡</div>
+    <h2 class="sr-only" id="letterTitle">Surat untuk Desi</h2>
+    <div class="letter-body" id="letterBody" tabindex="0"></div>
+    <div class="sheet-foot"><button type="button" class="cta done" id="letterDone">SELESAI BACA</button></div>
+  </div>
+</div>
+
+<!-- Modal sertifikat (di atas navigasi) -->
+<div class="modal-big" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle" inert>
+  <h2 class="sr-only" id="certTitle">Sertifikat Romantis untuk Desi Aryati</h2>
+  <div class="cert-toolbar">
+    <button type="button" class="cta" id="certPrint">🖨 Cetak / Simpan PDF</button>
+    <button type="button" class="cta alt" id="certClose">✕ Tutup</button>
+  </div>
+  <div class="cert-viewport" id="certViewport">
+    <div class="cert-scaler" id="certScaler">
+      <div class="cert" id="certSheet">
+        <div class="frame" aria-hidden="true"></div>
+        <span class="corner c1" aria-hidden="true">✿</span><span class="corner c2" aria-hidden="true">✿</span>
+        <span class="corner c3" aria-hidden="true">✿</span><span class="corner c4" aria-hidden="true">✿</span>
+        <span class="dh" style="left:190px;top:120px;font-size:30px" aria-hidden="true">♡</span>
+        <span class="dh" style="right:190px;top:150px;font-size:36px" aria-hidden="true">♥</span>
+        <span class="dh" style="left:120px;top:300px;font-size:24px" aria-hidden="true">♡</span>
+        <span class="dh" style="right:110px;top:320px;font-size:26px" aria-hidden="true">♡</span>
+        <span class="dh" style="left:210px;top:470px;font-size:28px" aria-hidden="true">♥</span>
+        <span class="dh" style="right:200px;top:480px;font-size:22px" aria-hidden="true">♡</span>
+        <div class="bear l" id="cert-bubu"></div>
+        <div class="bear r" id="cert-dudu"></div>
+        <div class="body">
+          <div class="heading" id="cHeading"></div>
+          <div class="lead" id="cLead"></div>
+          <div class="name" id="cName"></div>
+          <div class="rule" aria-hidden="true"></div>
+          <div class="award-label" id="cAwardLabel"></div>
+          <div class="award" id="cTitle"></div>
+          <div class="note" id="cNote"></div>
+          <div class="foot">
+            <div class="score"><small id="cScoreLabel"></small><b id="cScore"></b></div>
+            <div class="sign"><div class="sig" id="cSig"></div><div class="line"></div><small id="cSignLabel"></small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cert-hint">Di dialog cetak, pilih “Simpan sebagai PDF”, orientasi landscape, dan matikan “Header dan footer”.</p>
+</div>
+
+<nav class="nav glass" aria-label="Navigasi utama">
+  <button type="button" data-goto="home"><span class="ico" aria-hidden="true">🏠</span>Home</button>
+  <button type="button" data-goto="surat"><span class="ico" aria-hidden="true">💌</span>Surat</button>
+  <button type="button" data-goto="kejutan"><span class="ico" aria-hidden="true">🎁</span>Kejutan</button>
+</nav>
+
+<script>
+"use strict";
+/* ============ CONFIG (satu tempat untuk pengaturan) ============ */
+const CONFIG = {
+  recipient: "Desi Aryati",
+  /* ISI SURAT: JANGAN DIKOREKSI. Ejaan, tanda baca, dan kapitalisasi sengaja dipertahankan. */
+  letter: "Wilujeng ambal warsa sang dayinta, sayangkuuu cekarang tambah dewasa dan tambahh cantikkkkk. semoga diumur 22 tahun ini tayang dimudahkan pekerjaan dituntaskan permasalahan yang kita hadapi dan dilancarkan sehari harinya. maaf sayangku mas nambahi beban tayang sampai sekarang belum bisa jadi tempatmu yang memberikan kelayakan yang penuh. apapun tayangg ampun menyerah menggapai rumah tangga kita bersama sesarengan gayuh katresnan. maap ultah kali ini mas ndak bisa meriah kayak2 taun taun sebelumnya ..... sayangg kamu banyakk banyakk 🥰\n-Mamass",
+  pages: ["home", "surat", "kejutan"],
+  titles: { home: "HAPPY BIRTHDAY CAYANGGKKUUU" }, // judul tab selalu sama di semua halaman
+  /* Slot gambar asli. Taruh file di folder assets/; bila ada, otomatis menggantikan beruang orisinal. */
+  characters: {
+    bubu: { slot: "slot-bubu", src: "assets/bubu.png", alt: "Bubu" },
+    dudu: { slot: "slot-dudu", src: "assets/dudu.png", alt: "Dudu" }
+  },
+  /* TAHAP 3: Link Rahasia. Isi dengan URL https:// nanti; selama kosong, tombol nonaktif. */
+  secretUrl: "https://drive.google.com/file/d/1LV0fvBGnJaFkyNAsoTe6USOLNQ3ydtdJ/view?usp=sharing",
+  /* TAHAP 3: Mini Game (placeholder, konsep dibahas kemudian) */
+  game: { enabled: true, url: "https://valiseir.github.io/gametayang/whack-a-bear%282%29.html" },
+  /* TAHAP 3: isi sertifikat */
+  certificate: {
+    heading: "SERTIFIKAT PENGHARGAAN",
+    lead: "Dengan penuh cinta, penghargaan ini diberikan kepada",
+    name: "DESI ARYATI",
+    awardLabel: "yang dinobatkan sebagai",
+    title: "NIMAS SEUMUR HIDUP",
+    note: "Atas segala sayang, sabar, dan senyum yang selalu menjadi rumah untuk pulang.",
+    scoreLabel: "SKOR",
+    score: "99999+",
+    signLabel: "dengan sepenuh hati",
+    signature: "Mamass"
+  }
+};
+
+/* ============ ILUSTRASI BERUANG ORISINAL (SVG) ============ */
+function bearSVG(o){
+  return `<svg viewBox="0 0 120 130" role="img" aria-label="${o.label}" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="60" cy="124" rx="34" ry="5" fill="rgba(90,59,82,.12)"/>
+  <ellipse cx="60" cy="98" rx="30" ry="27" fill="${o.fur}"/>
+  <ellipse cx="60" cy="102" rx="19" ry="18" fill="${o.belly}"/>
+  <circle cx="34" cy="26" r="15" fill="${o.fur}"/><circle cx="34" cy="26" r="8" fill="${o.ear}"/>
+  <circle cx="86" cy="26" r="15" fill="${o.fur}"/><circle cx="86" cy="26" r="8" fill="${o.ear}"/>
+  <ellipse cx="60" cy="52" rx="38" ry="33" fill="${o.fur}"/>
+  <ellipse cx="60" cy="62" rx="16" ry="11" fill="${o.belly}"/>
+  <circle cx="45" cy="50" r="4.2" fill="#5A3B52"/><circle cx="75" cy="50" r="4.2" fill="#5A3B52"/>
+  <circle cx="46.4" cy="48.6" r="1.4" fill="#fff"/><circle cx="76.4" cy="48.6" r="1.4" fill="#fff"/>
+  <ellipse cx="36" cy="62" rx="7" ry="4.5" fill="#F6A9C4" opacity=".75"/><ellipse cx="84" cy="62" rx="7" ry="4.5" fill="#F6A9C4" opacity=".75"/>
+  <ellipse cx="60" cy="58" rx="4.2" ry="3" fill="#5A3B52"/>
+  <path d="M52 65 Q60 73 68 65" fill="none" stroke="#5A3B52" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="32" cy="92" rx="8" ry="12" fill="${o.fur}" transform="rotate(18 32 92)"/>
+  <ellipse cx="88" cy="92" rx="8" ry="12" fill="${o.fur}" transform="rotate(-18 88 92)"/>
+  ${o.extra}
+  </svg>`;
+}
+const BEARS = {
+  bubu: { label:"Beruang krem berpipi pink", fur:"#FFE6C4", belly:"#FFF6E6", ear:"#F6C9DA",
+    extra:`<g transform="translate(78 14)"><circle cx="0" cy="0" r="3.4" fill="#F6C9DA"/><circle cx="-5" cy="2" r="3.4" fill="#fff"/><circle cx="5" cy="2" r="3.4" fill="#fff"/><circle cx="-2" cy="6" r="3.4" fill="#fff"/><circle cx="3" cy="6" r="3.4" fill="#fff"/><circle cx="0" cy="3" r="2.4" fill="#F2B84B"/></g>` },
+  dudu: { label:"Beruang lavender berdasi kupu-kupu", fur:"#D9C8EE", belly:"#F1E8FA", ear:"#BBD9F4",
+    extra:`<g transform="translate(60 84)"><path d="M0 0 L-12 -6 L-12 6 Z M0 0 L12 -6 L12 6 Z" fill="#7FB1E3"/><circle r="3.2" fill="#5A93CE"/></g>` }
+};
+
+/* ============ 4b. HOME: ILUSTRASI + SLOT GAMBAR ASLI ============ */
+function initCharacters(){
+  Object.entries(CONFIG.characters).forEach(([key, c]) => {
+    const slot = document.getElementById(c.slot);
+    if (!slot) return;
+    slot.innerHTML = bearSVG(BEARS[key]);      // default: beruang orisinal
+    const probe = new Image();                 // bila assets/<nama>.png ada, ganti otomatis
+    probe.onload = () => { probe.alt = c.alt; probe.style.cssText = "width:100%;height:auto;display:block"; slot.replaceChildren(probe); };
+    probe.src = c.src;
+  });
+}
+
+/* ============ AMBIENT: HATI MELAYANG & BINTANG (ringan) ============ */
+function initAmbient(){
+  const box = document.getElementById("ambient");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  const frag = document.createDocumentFragment();
+  const small = innerWidth < 600;
+  for (let i = 0; i < (small ? 9 : 14); i++){
+    const h = document.createElement("span");
+    h.className = "heart"; h.textContent = i % 3 ? "♡" : "♥";
+    h.style.cssText = `left:${Math.random()*96}%;font-size:${14+Math.random()*16}px;animation-duration:${11+Math.random()*9}s;animation-delay:${-Math.random()*18}s`;
+    frag.appendChild(h);
+  }
+  const stars = ["✦","★","✧"];
+  for (let i = 0; i < (small ? 6 : 10); i++){
+    const s = document.createElement("span");
+    s.className = "twinkle"; s.textContent = stars[i % 3];
+    s.style.cssText = `left:${Math.random()*94}%;top:${Math.random()*80}%;font-size:${10+Math.random()*10}px;animation-delay:${-Math.random()*4}s`;
+    frag.appendChild(s);
+  }
+  box.appendChild(frag);
+}
+
+/* ============ 3. NAVIGATION CONTROLLER ============ */
+const Nav = {
+  current: null,
+  go(name, opts = {}){
+    if (!CONFIG.pages.includes(name)) name = "home";
+    if (name === this.current) return;
+    Letter.forceClose();
+    if (typeof Surprise !== "undefined") Surprise.forceClose();   // Tahap 3: tutup modal sertifikat
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.dataset.page === name));
+    document.querySelectorAll(".nav button").forEach(b => {
+      if (b.dataset.goto === name) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+    });
+    this.current = name;
+    document.title = CONFIG.titles.home;
+    window.scrollTo(0, 0);
+    if (!opts.fromHash && location.hash !== "#" + name) history.pushState(null, "", "#" + name);
+    const h = document.querySelector(`#page-${name} h1, #page-${name} h2`);
+    if (h && !opts.silentFocus){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+  },
+  init(){
+    document.addEventListener("click", e => {
+      const t = e.target.closest("[data-goto]");
+      if (t) this.go(t.dataset.goto);
+    });
+    window.addEventListener("popstate", () => this.go(location.hash.slice(1) || "home", {fromHash:true}));
+    this.go(location.hash.slice(1) || "home", {fromHash:true, silentFocus:true});
+  }
+};
+
+/* ============ 5b. LOVE LETTER CONTROLLER ============ */
+const Letter = {
+  env: null, modal: null, body: null, done: null,
+  everOpened: false, busy: false, isOpen: false, timers: [],
+  later(fn, ms){ this.timers.push(setTimeout(fn, ms)); },
+  init(){
+    this.env = document.getElementById("envelope");
+    this.modal = document.getElementById("letterModal");
+    this.body = document.getElementById("letterBody");
+    this.done = document.getElementById("letterDone");
+    this.body.textContent = CONFIG.letter;          // textContent: teks tampil apa adanya
+    this.env.addEventListener("click", () => this.open());
+    this.env.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); this.open(); }
+    });
+    this.done.addEventListener("click", () => this.close());
+    this.modal.addEventListener("keydown", e => {
+      if (e.key === "Escape"){ this.close(); return; }
+      if (e.key !== "Tab") return;                  // jaga fokus tetap di dalam popup
+      const items = [this.body, this.done], i = items.indexOf(document.activeElement);
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+      e.preventDefault(); items[next].focus();
+    });
+  },
+  open(){
+    if (this.busy || this.isOpen) return;
+    this.busy = true;
+    const e = this.env.classList;
+    if (!this.everOpened){                           // pembukaan pertama: segel lepas, tutup terbuka, kertas naik
+      this.everOpened = true;
+      e.add("open");
+      this.later(() => e.add("peek"), 450);
+      this.later(() => e.add("rise"), 1000);
+      this.later(() => this.show(), 1650);
+    } else {                                         // buka ulang: kertas naik lalu popup
+      e.add("rise");
+      this.later(() => this.show(), 550);
+    }
+  },
+  show(){
+    this.busy = false; this.isOpen = true;
+    this.modal.inert = false;
+    this.modal.classList.add("show");
+    document.body.style.overflow = "hidden";
+    this.body.scrollTop = 0;
+    this.done.focus({preventScroll:true});
+  },
+  close(){
+    if (!this.isOpen) return;
+    this.isOpen = false;
+    this.modal.classList.remove("show");
+    this.modal.inert = true;
+    document.body.style.overflow = "";
+    this.env.classList.remove("rise");               // amplop tetap terbuka, kertas menyembul
+    if (Nav.current === "surat") this.env.focus({preventScroll:true});
+  },
+  forceClose(){                                      // dipakai saat pengguna pindah halaman
+    if (!this.modal) return;
+    this.timers.forEach(clearTimeout); this.timers = [];
+    if (this.busy){                                  // animasi terpotong: rapikan ke keadaan terbuka
+      this.busy = false;
+      if (this.everOpened) this.env.classList.add("open", "peek");
+      this.env.classList.remove("rise");
+    }
+    if (this.isOpen){
+      this.isOpen = false;
+      this.modal.classList.remove("show"); this.modal.inert = true;
+      document.body.style.overflow = "";
+      this.env.classList.remove("rise");
+    }
+  }
+};
+
+/* ============ 6b. SURPRISE COLLECTION CONTROLLER (Tahap 3) ============ */
+/* Mengisi slot karakter: SVG bawaan dulu, diganti PNG di assets/ bila ada (sama seperti Home). */
+function fillCharacter(el, key){
+  if (!el) return;
+  const c = CONFIG.characters[key];
+  el.innerHTML = bearSVG(BEARS[key]);
+  const p = new Image();
+  p.onload = () => { p.alt = c.alt; p.style.cssText = "width:100%;height:auto;display:block"; el.replaceChildren(p); };
+  p.src = c.src;
+}
+
+const Surprise = {
+  W: 1122, H: 793,                       // ukuran sertifikat (A4 landscape, 96dpi)
+  modal: null, scaler: null, sheet: null, viewport: null, closeBtn: null, printBtn: null, openBtn: null,
+  isOpen: false, prevOverflow: "",
+  $(id){ return document.getElementById(id); },
+  init(){
+    this.modal = this.$("certModal"); this.scaler = this.$("certScaler"); this.sheet = this.$("certSheet");
+    this.viewport = this.$("certViewport"); this.closeBtn = this.$("certClose"); this.printBtn = this.$("certPrint");
+    this.openBtn = this.$("openCert");
+    this.fillCertificate();
+    ["cert-bubu","cert-dudu"].forEach((id, i) => fillCharacter(this.$(id), i ? "dudu" : "bubu"));
+    fillCharacter(this.$("mini-bubu"), "bubu"); fillCharacter(this.$("mini-dudu"), "dudu");
+    this.initSecret();
+    this.initGame();
+    this.openBtn.addEventListener("click", () => this.open());
+    this.closeBtn.addEventListener("click", () => this.close());
+    this.printBtn.addEventListener("click", () => this.print());
+    this.modal.addEventListener("keydown", e => {         // jaga fokus tetap di dalam modal
+      if (e.key !== "Tab") return;
+      const items = [this.printBtn, this.closeBtn], i = items.indexOf(document.activeElement);
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+      e.preventDefault(); items[next].focus();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && this.isOpen) this.close(); });
+    window.addEventListener("resize", () => { if (this.isOpen) this.fit(); });
+    window.addEventListener("orientationchange", () => { if (this.isOpen) setTimeout(() => this.fit(), 250); });
+  },
+  fillCertificate(){
+    const c = CONFIG.certificate, set = (id, v) => { this.$(id).textContent = v; };   // textContent: aman
+    set("cHeading", c.heading); set("cLead", c.lead); set("cName", c.name); set("cAwardLabel", c.awardLabel);
+    set("cTitle", c.title); set("cNote", c.note); set("cScoreLabel", c.scoreLabel); set("cScore", c.score);
+    set("cSig", c.signature); set("cSignLabel", c.signLabel);
+  },
+  initSecret(){
+    const btn = this.$("openSecret"), note = this.$("secretNote");
+    const url = (CONFIG.secretUrl || "").trim();
+    const ok = /^https:\/\//i.test(url);                   // hanya https://
+    if (!ok){
+      btn.disabled = true; btn.setAttribute("aria-disabled", "true");
+      note.textContent = "Segera dibuka ♡";
+      return;
+    }
+    btn.addEventListener("click", () => window.open(url, "_blank", "noopener,noreferrer"));
+  },
+  initGame(){
+    const btn = this.$("openGame");
+    const url = ((CONFIG.game && CONFIG.game.url) || "").trim();
+    if (!btn || !(CONFIG.game && CONFIG.game.enabled) || !/^https:\/\//i.test(url)) return;
+    btn.addEventListener("click", () => window.open(url, "_blank", "noopener,noreferrer"));
+  },
+  /* Tunggu font + semua gambar sertifikat siap sebelum mencetak */
+  assetsReady(){
+    const imgs = Array.from(this.sheet.querySelectorAll("img")).map(img =>
+      (img.complete && img.naturalWidth > 0) ? (img.decode ? img.decode().catch(() => {}) : Promise.resolve())
+      : new Promise(res => { img.addEventListener("load", res, {once:true}); img.addEventListener("error", res, {once:true}); })
+    );
+    let fonts = Promise.resolve();
+    if (document.fonts && document.fonts.ready){
+      const loads = ["700 20px Fredoka","600 20px Nunito","700 20px Caveat"].map(f => document.fonts.load(f).catch(() => {}));
+      fonts = Promise.all(loads).then(() => document.fonts.ready);
+    }
+    const all = Promise.all([fonts, ...imgs]);
+    const timeout = new Promise(res => setTimeout(res, 8000));   // pengaman agar tidak menggantung
+    return Promise.race([all, timeout]);
+  },
+  printing: false,
+  async print(){
+    if (this.printing) return;
+    this.printing = true;
+    try {
+      await this.assetsReady();
+      await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));   // layout selesai dirender
+      window.print();
+    } finally { this.printing = false; }
+  },
+  fit(){                                                    // skala sertifikat agar muat di layar
+    const cs = getComputedStyle(this.viewport);
+    const aw = this.viewport.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const ah = this.viewport.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const s = Math.max(.2, Math.min(aw / this.W, ah / this.H, 1));
+    this.scaler.style.width = Math.round(this.W * s) + "px";
+    this.scaler.style.height = Math.round(this.H * s) + "px";
+    this.sheet.style.transform = `scale(${s})`;
+  },
+  open(){
+    if (this.isOpen) return;
+    this.isOpen = true;
+    this.modal.inert = false;
+    this.modal.classList.add("show");
+    this.prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    this.fit(); requestAnimationFrame(() => this.fit());
+    this.printBtn.focus({preventScroll:true});
+  },
+  close(){
+    if (!this.isOpen) return;
+    this.teardown();
+    if (Nav.current === "kejutan") this.openBtn.focus({preventScroll:true});
+  },
+  forceClose(){ if (this.isOpen) this.teardown(); },       // dipakai saat pindah halaman
+  teardown(){
+    this.isOpen = false;
+    this.modal.classList.remove("show");
+    this.modal.inert = true;
+    document.body.style.overflow = this.prevOverflow;
+  }
+};
+
+/* ============ BOOT ============ */
+document.addEventListener("DOMContentLoaded", () => {
+  initCharacters();
+  initAmbient();
+  Letter.init();
+  Surprise.init();
+  Nav.init();
+});
+</script>
+</body>
+</html>
